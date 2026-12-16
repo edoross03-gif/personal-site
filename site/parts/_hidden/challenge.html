@@ -1,0 +1,29 @@
+<!-- HIDDEN since v1.4.3. To bring it back: paste this section into 30_rest.html after #beyond,
+and restore the nav CTA + the two 'Challenge me' buttons in 10_top.html (see git v1.4.2). -->
+<section class="block" id="challenge">
+  <div class="wrap">
+    <p class="kicker"><span class="tick">FIX</span> Challenges welcome</p>
+    <h2>Challenge me</h2>
+    <div class="prose">
+      <p class="lede">Spotted a wrong number, an outdated date or a weak argument? Challenge it. If it holds up, it goes in the log, with your name if you want.</p>
+    </div>
+    <div class="correct">
+      <form id="fixForm" novalidate>
+        <label for="fix-section">Section</label>
+        <select id="fix-section" name="section">
+          <option>Kolme</option><option>AB Vision case study</option><option>SANGI</option><option>Lab projects</option><option>FRANK hackathon</option><option>Education</option><option>Beyond the CV</option><option>Something else</option>
+        </select>
+        <label for="fix-text">What you'd challenge, and why</label>
+        <textarea id="fix-text" name="text" required placeholder="The linear program ignores cost to serve, so..."></textarea>
+        <label for="fix-who">Your name or email (optional, for credit)</label>
+        <input id="fix-who" name="who" autocomplete="email" placeholder="Name or email">
+        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="fix-hp">Website</label><input id="fix-hp" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="btns" style="margin-top:4px"><button class="btn primary" type="submit">Send challenge</button></div>
+        <p class="formmsg" id="fixMsg" role="status"></p>
+      </form>
+      <div class="contact">
+        <div class="log" id="fixLog"><b style="color:var(--fg)">Challenge log</b><br>No challenges yet. Be the first.</div>
+      </div>
+    </div>
+  </div>
+</section>

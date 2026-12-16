@@ -113,6 +113,7 @@ function drawReading(){
 /* ---------- corrections + contact ---------- */
 function setupForm(){
   var f=document.getElementById("fixForm"), msg=document.getElementById("fixMsg");
+  if (!f) return;   /* Challenge me is hidden since v1.4.3 */
   f.addEventListener("submit", function(e){
     e.preventDefault();
     var text=document.getElementById("fix-text").value.trim();
@@ -134,6 +135,7 @@ function setupForm(){
   });
 }
 function loadLog(){
+  if (!document.getElementById("fixLog")) return;
   fetch("corrections.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(list){
     if (!Array.isArray(list) || !list.length) return;
     var box=document.getElementById("fixLog");
