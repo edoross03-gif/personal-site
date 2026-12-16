@@ -29,6 +29,9 @@ for k in ["nova-hub", "strategy-lab", "daaa-claims", "daaa-flow"]:
 import datetime
 _upd = os.environ.get("SITE_UPDATED") or datetime.date.today().strftime("%d %b %Y").lstrip("0")
 subs["{{UPDATED}}"] = _upd
+subs["{{LEDGER}}"] = open(P("ledger.json")).read()   # static snapshot for the hero candles
+for k in ["gmail", "github", "linkedin", "x"]:
+    subs["{{icon-"+k+"}}"] = data_uri(P("assets", "icon-" + k + ".png"), "image/png")
 
 parts = sorted(f for f in os.listdir(P("parts")) if f.endswith(".html"))
 src_html = "".join(open(P("parts", f)).read() for f in parts)

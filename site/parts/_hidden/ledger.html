@@ -2,7 +2,8 @@
 build.py only reads parts/*.html, so nothing in this folder reaches the page.
 To bring it back: put the section into 30_rest.html after the Lab, the card into the Lab grid,
 the two script blocks into 90_script.html (they need var LEDGER = {{LEDGER}}; and the
-ledger.json lines in build.py, see git v1.3.6), and the canvas + chartnote into the hero. -->
+ledger.json lines in build.py, see git v1.3.6), and re-link the hero chartnote to #ledger.
+Since v1.4.2 the hero candles are back on the page, drawn from the static site/ledger.json snapshot (no live fetch). -->
 
 <!-- Lab card -->
       <article class="card">
