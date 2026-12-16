@@ -1,7 +1,7 @@
 # edoardorossetti.eu
 
 The source of [my personal site](https://edoardorossetti.eu): the long version of my CV, with a receipt next to most
-claims and my own habit data behind the hero.
+claims.
 
 ![The site's hero: Finance × Analytics](docs/screenshot.png)
 
@@ -9,8 +9,7 @@ claims and my own habit data behind the hero.
 
 - **One page, no framework.** `site/build.py` joins the HTML parts, inlines the images, and generates the SEO tags,
   JSON-LD, favicons, social card and sitemap. Output: a single `index.html` plus a few static files.
-- **Live data.** A nightly n8n job on my server rewrites `ledger.json`, the public slice of my habit tracker that
-  draws the candles behind my name. The build inlines a snapshot as fallback.
+- **Always dated.** The UPDATED date in the status bar is the build date, so it can't go stale.
 - **Challenge me.** The form at the bottom posts to `/api/fix`, an n8n webhook. Challenges that hold up are logged
   on the page.
 - **Hosting.** Static files served by Caddy on a small VPS I administer. Deploys are checked, backed up and reversible.
@@ -26,7 +25,7 @@ Live files are `/opt/rossettilab/sites/eddy/` (Caddy serves them). Nothing goes 
 | `site/parts/*.html` | the page, split in parts (`00_head` styles, `10_top` hero/story, `20_abvision`, `30_rest`, `90_script`), joined in name order |
 | `site/assets/` | images inlined into the page (logos, school/club photos, headshot, Lab screenshots, `campus.jpg`) and `og.png` (source of the social card `og-hero.jpg`) |
 | `site/static/` | copied as is to the site root (`cv/*.pdf`) |
-| `site/ledger.json` | snapshot inlined into the page as fallback; the live `/ledger.json` is kept up to date by n8n |
+| `site/ledger.json` | not used since v1.4.0 (the Ledger section is off the page until the tracker is rebuilt); kept for reference |
 | `site/build.py` | builds `site/dist/` (what goes live) and `site/out/eddy-site.html` (preview). SEO tags, JSON-LD, favicons, sitemap are generated here |
 | `docs/` | reference only, never deployed: original deploy notes, n8n workflow steps, the Caddy site block, the Nova Hub brief + screenshots. On my PC only: not in git, except `screenshot.png` |
 | `_archive/` | superseded files, never uploaded (`upload.sh` skips every `_*/` folder), not in git. `first-version_2026-10-02/` is the site as it was on 02/10: earlier builds, the old source zip, the raw images, copies of the CVs |

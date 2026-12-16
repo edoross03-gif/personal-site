@@ -2,7 +2,6 @@
 <script>
 (function(){
 "use strict";
-var LEDGER = {{LEDGER}};
 var CFG = window.ER_CONFIG || {};
 var NS = "http://www.w3.org/2000/svg";
 var css = getComputedStyle(document.documentElement);
@@ -22,44 +21,6 @@ function svg(w, h, label){
 var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 function cw(b){ return Math.max(300, Math.round(b.clientWidth || 560)); }
 function fmtDate(s){ var d = new Date(s+"T00:00:00"); return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}); }
-
-/* ---------- hero candles ---------- */
-function drawHero(animate){
-  var c = document.getElementById("heroChart"); if(!c) return;
-  var r = c.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio||1, 2);
-  c.width = r.width*dpr; c.height = r.height*dpr;
-  var g = c.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0);
-  var W = r.width, H = r.height, cd = LEDGER.candles, n = cd.length;
-  var x0 = W*(W<760?0.04:0.46), x1 = W-10, y0 = H*(W<760?0.52:0.36), y1 = H-6;
-  var min = 0, max = 100;
-  function X(i){ return x0 + (i+0.5)*(x1-x0)/n; }
-  function Y(val){ return y1 - (val-min)/(max-min)*(y1-y0); }
-  var bw = Math.max(2, (x1-x0)/n*0.34), t0 = performance.now();
-  function frame(now){
-    var p = (reduce || !animate) ? 1 : Math.min(1, (now-t0)/1400), shown = Math.ceil(p*n);
-    g.clearRect(0,0,W,H); g.globalAlpha = 0.32;
-    // area under the close line
-    var grad = g.createLinearGradient(0,y0,0,y1);
-    grad.addColorStop(0,"rgba(56,189,248,0.16)"); grad.addColorStop(1,"rgba(56,189,248,0)");
-    g.beginPath();
-    for (var i=0;i<shown;i++){ var yy=Y(cd[i][4]); if(i===0) g.moveTo(X(i),yy); else g.lineTo(X(i),yy); }
-    if (shown>1){ g.lineTo(X(shown-1),y1); g.lineTo(X(0),y1); g.closePath(); g.fillStyle=grad; g.fill(); }
-    for (var j=0;j<shown;j++){
-      var o=cd[j][1], hi=cd[j][2], lo=cd[j][3], cl=cd[j][4], up=cl>=o, x=X(j);
-      g.strokeStyle = up ? "rgba(56,189,248,0.55)" : "rgba(140,170,204,0.38)";
-      g.lineWidth = 1;
-      g.beginPath(); g.moveTo(x, Y(hi)); g.lineTo(x, Y(lo)); g.stroke();
-      var top = Y(Math.max(o,cl)), bot = Y(Math.min(o,cl)), hgt = Math.max(1.5, bot-top);
-      if (up){ g.fillStyle="rgba(56,189,248,0.42)"; g.fillRect(x-bw/2, top, bw, hgt); }
-      else { g.fillStyle="rgba(21,58,116,0.9)"; g.fillRect(x-bw/2, top, bw, hgt); g.strokeRect(x-bw/2+.5, top+.5, bw-1, hgt-1); }
-    }
-    g.beginPath(); g.strokeStyle="rgba(56,189,248,0.8)"; g.lineWidth=1.6;
-    for (var k=0;k<shown;k++){ var y2=Y(cd[k][4]); if(k===0) g.moveTo(X(k),y2); else g.lineTo(X(k),y2); }
-    g.stroke();
-    if (p<1) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-}
 
 /* ---------- AB Vision: unit economics ---------- */
 function drawUnit(){
@@ -140,65 +101,6 @@ function drawLP(){
   box.appendChild(s);
 }
 
-/* ---------- Ledger ---------- */
-function drawLedger(data){
-  var box = document.getElementById("chartLedger"); if(!box) return;
-  box.innerHTML = "";
-  var days = data.days, W=cw(box), H=Math.max(230,Math.round(W*0.42)), L=34, R=50, T=14, B=26;
-  var t0 = new Date(days[0][0]+"T00:00:00").getTime(), t1 = new Date(days[days.length-1][0]+"T00:00:00").getTime();
-  var sx=function(d){ return L + (new Date(d+"T00:00:00").getTime()-t0)/(t1-t0)*(W-L-R); };
-  var sy=function(val){ return T + (100-val)/100*(H-T-B); };
-  var s = svg(W,H,"Daily habit score and 7-day average from "+days[0][0]+" to "+days[days.length-1][0]);
-  if (data.gap){ el("rect",{x:sx(data.gap[0]),y:T,width:sx(data.gap[1])-sx(data.gap[0]),height:H-T-B,fill:"rgba(140,170,204,0.07)"},s);
-    el("text",{x:(sx(data.gap[0])+sx(data.gap[1]))/2,y:T+14,"text-anchor":"middle",fill:v("--fg-3")},s,"not tracked"); }
-  [0,25,50,75,100].forEach(function(t){
-    el("line",{x1:L,x2:W-R,y1:sy(t),y2:sy(t),stroke:v("--line")},s);
-    el("text",{x:L-8,y:sy(t)+4,"text-anchor":"end",fill:v("--fg-3")},s,t);
-  });
-  var y=new Date(days[0][0]).getFullYear();
-  for (var m=new Date(days[0][0]).getMonth()+1; m<=new Date(days[days.length-1][0]).getMonth(); m++){
-    var ds = y+"-"+String(m+1).padStart(2,"0")+"-01";
-    el("line",{x1:sx(ds),x2:sx(ds),y1:H-B,y2:H-B+4,stroke:v("--fg-3")},s);
-    el("text",{x:sx(ds),y:H-8,"text-anchor":"middle",fill:v("--fg-3")},s,["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m]);
-  }
-  function path(idx){
-    var d="", prev=null;
-    days.forEach(function(r){
-      if (r[idx]==null){ prev=null; return; }
-      var brk = prev && (new Date(r[0])-new Date(prev))/864e5 > 3;
-      d += (prev==null||brk?"M":"L") + sx(r[0]).toFixed(1)+","+sy(r[idx]).toFixed(1);
-      prev = r[0];
-    });
-    return d;
-  }
-  el("path",{d:path(1),fill:"none",stroke:v("--fg-3"),"stroke-width":1,"stroke-opacity":.8},s);
-  el("path",{d:path(2),fill:"none",stroke:v("--accent"),"stroke-width":2.2,"stroke-linejoin":"round"},s);
-  var last = days[days.length-1];
-  el("circle",{cx:sx(last[0]),cy:sy(last[2]),r:4,fill:v("--accent")},s);
-  el("text",{x:sx(last[0])+8,y:sy(last[2])+4,fill:v("--accent")},s,last[2].toFixed(1));
-  box.appendChild(s);
-
-  var split = data.split || "2026-08-01";
-  var A = days.filter(function(r){return r[0]<split;}), Bk = days.filter(function(r){return r[0]>=split;});
-  function avg(a,i){ var x=a.filter(function(r){return r[i]!=null;}); return x.reduce(function(s,r){return s+r[i];},0)/x.length; }
-  var rowsDef=[["Days tracked",null,0],["Avg daily score",1,1],["Habit success",3,0,"%"],["Training days",4,0,"%",100],["Reading days",5,0,"%",100],["Focus days",6,0,"%",100]];
-  var tb = document.getElementById("ledgerCmp"); tb.innerHTML="";
-  rowsDef.forEach(function(d){
-    var a,b;
-    if (d[1]==null){ a=A.length; b=Bk.length; }
-    else { var mul=d[4]||1; a=avg(A,d[1])*mul; b=avg(Bk,d[1])*mul; }
-    var dl = b-a, cls = d[1]==null ? "" : (dl>=0?"up":"dn");
-    var f=function(x){ return x.toFixed(d[2])+(d[3]||""); };
-    var tr=document.createElement("tr");
-    tr.innerHTML="<td>"+d[0]+"</td><td class='r'>"+f(a)+"</td><td class='r'><b>"+f(b)+"</b></td><td class='r'>"+(d[1]==null?"":"<span class='delta "+cls+"'>"+(dl>=0?"+":"")+dl.toFixed(1)+(d[3]?" pp":"")+"</span>")+"</td>";
-    tb.appendChild(tr);
-  });
-  var best = days.reduce(function(m,r){ return r[2]>m[2]?r:m; }, days[0]);
-  document.getElementById("ledgerToday").innerHTML =
-    "<span>Last logged <b>"+fmtDate(last[0])+"</b></span><span>Score <b>"+(last[1]!=null?last[1].toFixed(1):"n/a")+"</b></span><span>7-day avg <b>"+last[2].toFixed(1)+"</b></span><span>Best 7-day avg <b>"+best[2].toFixed(1)+"</b> ("+fmtDate(best[0])+")</span>";
-  var k=document.getElementById("kpiDays"); if(k) k.textContent = days.length;
-}
-
 /* ---------- reading mix ---------- */
 function drawReading(){
   var mix=[["Geopolitics & history",25,"--s1"],["Identity narratives",22,"--s2"],["Pragmatic mindset",20,"--s3"],["Strategy & decisions",18,"--s4"],["Other",15,"--s5"]];
@@ -243,13 +145,36 @@ function loadLog(){
   }).catch(function(){});
 }
 
+/* ---------- case studies: compact card, full case opens on demand ---------- */
+function caseOf(t){ return t && t.closest ? t.closest(".case-full") : null; }
+function openCase(sec){
+  if(!sec || !sec.hidden) return;
+  sec.hidden=false;
+  var b=document.querySelector('[data-case="'+sec.id+'"]'); if(b){ b.textContent="Close the case ↑"; b.setAttribute("aria-expanded","true"); }
+  if (sec.id==="abvision"){ drawUnit(); drawCap(); drawLP(); }
+}
+function closeCase(sec){
+  if(!sec || sec.hidden) return;
+  sec.hidden=true;
+  var b=document.querySelector('[data-case="'+sec.id+'"]'); if(b){ b.textContent="Read the full case ↓"; b.setAttribute("aria-expanded","false"); }
+  if (location.hash && caseOf(document.getElementById(location.hash.slice(1)))===sec) history.replaceState(null,"",location.pathname+location.search+"#cases");
+  var c=document.getElementById("cases"); if(c) c.scrollIntoView();
+}
+document.addEventListener("click", function(e){
+  var o=e.target.closest && e.target.closest("[data-case]");
+  if (o){ var sec=document.getElementById(o.getAttribute("data-case")); if(sec.hidden){ openCase(sec); sec.scrollIntoView(); } else closeCase(sec); return; }
+  var c=e.target.closest && e.target.closest("[data-close-case]");
+  if (c) closeCase(caseOf(c));
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-case]"), function(b){ b.setAttribute("aria-expanded","false"); b.setAttribute("aria-controls", b.getAttribute("data-case")); });
+
 /* ---------- summary / full story ---------- */
 var story=document.getElementById("story"), root=document.documentElement;
 function inStory(t){ return !!(story && t && story.contains(t)); }
 function setView(v){
   if ((root.getAttribute("data-view")||"summary")===v) return;
   root.setAttribute("data-view", v);
-  if (v==="full"){ drawUnit(); drawCap(); drawLP(); drawLedger(LEDGER); drawReading(); }
+  if (v==="full"){ drawUnit(); drawCap(); drawLP(); drawReading(); }
 }
 function viewFor(id){
   var t=id && document.getElementById(id); if(!t) return null;
@@ -259,10 +184,12 @@ function viewFor(id){
 }
 document.addEventListener("click", function(e){
   var a=e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return;
+  openCase(caseOf(document.getElementById(a.getAttribute("href").slice(1))));
   var v=viewFor(a.getAttribute("href").slice(1)); if(v) setView(v);
 });
 function fromHash(){
   var id=location.hash.slice(1), v=id?viewFor(id):"summary"; if(!v) return;
+  var cs=caseOf(id && document.getElementById(id)); if(cs && cs.hidden){ openCase(cs); var t0=document.getElementById(id); if(t0) requestAnimationFrame(function(){ t0.scrollIntoView(); }); }
   var was=root.getAttribute("data-view")||"summary"; setView(v);
   if (id && was!==v){ var t=document.getElementById(id); if(t) requestAnimationFrame(function(){ t.scrollIntoView(); }); }
 }
@@ -307,7 +234,7 @@ fromHash();
   window.addEventListener("scroll", hide, {passive:true});
 })();
 
-drawHero(true); drawUnit(); drawCap(); drawLP(); drawLedger(LEDGER); drawReading(); setupForm(); loadLog();
+drawUnit(); drawCap(); drawLP(); drawReading(); setupForm(); loadLog();
 /* ---------- certificate popups (IELTS, GMAT): link click, /#name, or /name (redirects to /#name) ----------
    Each one is a link id="name" plus a <dialog id="nameDlg">; images inside load on first open (data-src). */
 (function(){
@@ -334,8 +261,6 @@ drawHero(true); drawUnit(); drawCap(); drawLP(); drawLedger(LEDGER); drawReading
   check();
 })();
 
-var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(function(){drawHero(false); drawUnit(); drawCap(); drawLP(); drawLedger(LEDGER);},150); });
-fetch("ledger.json",{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
-  .then(function(d){ if (d && d.days && d.days.length){ LEDGER=d; drawLedger(d); drawHero(false); } }).catch(function(){});
+var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(function(){drawUnit(); drawCap(); drawLP();},150); });
 })();
 </script>

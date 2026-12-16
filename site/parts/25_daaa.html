@@ -1,0 +1,88 @@
+
+<section class="block case-full" id="daaa" hidden>
+  <div class="wrap">
+    <p class="caseclose"><button class="btn" type="button" data-close-case>↑ Close the case</button></p>
+    <p class="kicker"><span class="tick">FRANK</span> Hackathon · Nov 2026</p>
+    <h2>One missing box on a car-accident form doubles the insurer's deadline. I built the tool that catches it.</h2>
+    <div class="prose">
+      <p class="lede">FRANK builds AI for insurance brokers. Its Winter 2026 hackathon, run with Nova SBE's Haddad Entrepreneurship Institute, asked the AI Business Analyst track to pick one task that eats a broker's week and build the tool that does it. I went solo and picked motor claims.</p>
+      <p>This is what I found, broker by broker, and what I built in the eight days before the pitch.</p>
+    </div>
+
+    <div class="facts">
+      <div><h4>What it is</h4><p>The DAAA Tracker. A client's WhatsApp photo of the paper accident form becomes a checked, insurer-ready claim, then a tracker that holds the insurer to its legal deadlines.</p></div>
+      <div><h4>The track</h4><p>AI Business Analyst: one task, one working tool, shown live to the jury. Solo, no teammates.</p></div>
+      <div><h4>Discovery</h4><p>Four interviews before the build: three brokers and APS, the Portuguese insurers' association. One broker spoke only Portuguese and walked me through his process in person. <span class="rc" title="Discovery calls, 17–27 Nov 2026. Notes kept private: they quote the brokers.">Interviews</span></p></div>
+      <div><h4>Build</h4><p>22–30 Nov 2026. Python, FastAPI and Postgres, Claude vision for the handwriting, HTMX, WhatsApp through n8n, on my own server.</p></div>
+      <div><h4>Proof</h4><p>454 automated tests and 73 database checks. The code is public. <a href="https://github.com/edoross03-gif/daaa-tracker" target="_blank" rel="noopener">GitHub ↗</a> <span class="rc live" title="Public repository: clone it and run the tests yourself.">Live</span></p></div>
+      <div><h4>Result</h4><p>Pitched at Nova on 30 November. I didn't place. The next day FRANK's CEO invited me to the office. <span class="rc" title="Email from Antonio Castro, CEO of FRANK, 1 Dec 2026. Shown on request.">CEO email</span></p></div>
+    </div>
+
+    <div class="sys">
+      <div class="sysitem">
+        <div class="txt">
+          <div class="n">SYSTEM 1 · THE PROBLEM</div>
+          <h3>The law halves the insurer's clock, but only for a complete form</h3>
+          <p>After a crash in Portugal, the drivers fill in a paper form, the <i>Declaração Amigável</i> (DAAA), and the broker takes it from there. When the form is complete and agreed, the insurer has 15 working days to decide on the claim. With one box missing, it has 30. <span class="rc" title="DL 291/2007, art. 36(6)(a): inspection, reports and decision deadlines halved with a qualifying agreed DAAA.">Law</span></p>
+          <p>The brokers told me sending the claim isn't the hard part. A correct form takes about five minutes to email. The work is everything around it: chasing the missing box, then calling insurers for news, about ten minutes on hold each time. <span class="rc" title="Discovery calls, 17–27 Nov 2026. Notes kept private: they quote the brokers.">Interviews</span></p>
+          <p class="finding"><b>Finding.</b> Six test forms, filled in carefully at a desk, still had four mistakes between them. Those are exactly the mistakes that cost a claim the fast route. <span class="rc" title="Extraction test, 21 Nov 2026: six hand-filled forms, scanned and checked against answer keys.">Spike</span></p>
+        </div>
+        <figure class="fig">
+          <div class="tbl">
+            <table class="num">
+              <thead><tr><th>Legal clock, working days</th><th class="r">Complete, agreed form</th><th class="r">Otherwise</th></tr></thead>
+              <tbody>
+                <tr><td>First contact</td><td class="r">2</td><td class="r">2</td></tr>
+                <tr><td>Decision on the claim</td><td class="r"><b>15</b></td><td class="r"><b>30</b></td></tr>
+                <tr><td>Payment, once responsibility is accepted</td><td class="r">8</td><td class="r">8</td></tr>
+                <tr><td>Notification to payment, at most</td><td class="r"><b>25</b></td><td class="r"><b>40</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <figcaption>DL 291/2007, arts. 36 and 43. Legal maximums, not measured averages.</figcaption>
+        </figure>
+      </div>
+
+      <div class="sysitem">
+        <div class="txt">
+          <div class="n">SYSTEM 2 · THE TOOL</div>
+          <h3>Photo in, checked claim out, and the broker decides</h3>
+          <p>The client sends a photo on WhatsApp. A vision model reads the form's 76 fields and flags the doubtful ones, and the broker checks them on a review screen. Then rules, not the model, decide: whether the form is complete, whether it contradicts itself, and which legal clock applies.</p>
+          <p>If the insurer has a verified claims mailbox, the tool drafts the claim email in Portuguese. If not, it gives the broker numbered text to paste into the insurer's portal. From then on it counts the working days, and when a deadline passes it drafts the chase email to the insurer and a WhatsApp update for the client.</p>
+          <p class="finding"><b>Guardrails.</b> Nothing reaches an insurer without the broker's approval. The tool never says who caused the accident, and a blank box is never read as a "no".</p>
+        </div>
+        <figure class="fig">
+          <img class="shot" src="{{shot-daaa-claims}}" width="1136" height="725" loading="lazy" alt="DAAA Tracker claims list: each claim's step out of six, whose turn it is, the insurer and the next legal deadline">
+          <figcaption>The claims list: each claim's step, whose turn it is, and the next legal deadline. Demo data, client names blurred.</figcaption>
+        </figure>
+      </div>
+
+      <div class="sysitem full">
+        <div class="txt">
+          <div class="n">SYSTEM 3 · THE BUILD</div>
+          <h3>454 tests, because the law is the spec</h3>
+          <p>The deadlines live in the database as data, counted in Portuguese working days with national holidays, so a rule change is a new row, not new code. Each claim is an event log that only grows: nothing is overwritten, and a deleted claim is hidden, never erased.</p>
+          <p>454 automated tests and 73 database checks cover the rules, the clock and the six test forms. Anyone can clone the repository and run them.</p>
+          <p class="finding"><b>What I left off the slides.</b> At one broker's volume, 15 to 16 claims a month, saving one status call per claim is about two and a half hours a month. I had a bigger hours-a-year total too, but two of its three lines rested on my assumptions, not on anything a broker said, so it stayed out. <span class="rc" title="My arithmetic: 15.5 claims a month × 10 minutes per status call = 155 minutes, from two figures one broker gave me.">Calc</span></p>
+        </div>
+        <figure class="fig">
+          <div class="tbl"><img class="shot wideflow" src="{{shot-daaa-flow}}" width="2400" height="535" loading="lazy" alt="How a claim moves: client photo via WhatsApp or upload, AI reading of 76 fields, the broker's review screen, then either a claim email or a hold for a person, then the legal clock and chase drafts"></div>
+          <figcaption>How a claim moves, from photo to payment. Highlighted boxes are the broker's steps.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(48px,7vw,80px)">
+      <p class="kicker"><span class="tick">END</span> The result</p>
+      <h3 style="font-size:clamp(1.4rem,2.6vw,1.9rem)">I didn't place. The CEO's email came the next day.</h3>
+      <blockquote>“…tracking the DL 291/2007 deadlines and shipping it with that level of testing was impressive work for a solo build.”<footer>Antonio Castro, CEO, FRANK · email, 1 Dec 2026 <span class="rc" title="Email from Antonio Castro, CEO of FRANK, 1 Dec 2026. Shown on request.">CEO email</span></footer></blockquote>
+      <p class="prose" style="margin-top:14px;color:#cbd8ea">He invited me to FRANK's office to meet the team, and I went on 2 December.</p>
+      <ol class="lessons">
+        <li><strong>Interview before you build.</strong><p>Four conversations set the scope before the first line of code: motor claims, the legal clock, and the status calls nobody counts.</p></li>
+        <li><strong>A model for the handwriting, rules for the law.</strong><p>The vision model reads the form. Every decision with a legal consequence is a rule I can test.</p></li>
+        <li><strong>Losing the ranking isn't losing the work.</strong><p>The code is public, the tests still pass, and I learned more than a win would have taught me.</p></li>
+      </ol>
+    </div>
+    <p class="caseclose end"><button class="btn" type="button" data-close-case>↑ Close the case</button></p>
+  </div>
+</section>

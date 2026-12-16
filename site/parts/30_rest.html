@@ -13,7 +13,7 @@
         <p class="hook">A study site for my Nova MiM group: mock exams, theory, formula sheets, and a library that files itself.</p>
         <img class="shot" src="{{shot-nova-hub}}" width="1200" height="750" loading="lazy" alt="Nova Hub home page: a cratered moon in the NOVA wordmark and a countdown to the next exam">
         <p>It started as an Investments mock exam I built for the midterm. Now it is one site with a lab per course. Statistical Analysis got 9 Moodle mocks rebuilt with verified answer keys and worked solutions, a 70-question quiz bank and an 11-chapter theory reader. <span class="rc" title="The live site, 29 Oct 2026">Site</span></p>
-        <p>The Library lets anyone in the group upload a file: an n8n job renames it, sorts it by course, week and type, and files it in Google Drive. Personal documents and duplicates are held back for me to check. It holds 74 documents across 6 courses. <span class="rc" title="Library catalogue, 29 Oct 2026">catalogue.json</span></p>
+        <p>The Library lets anyone in the group upload a file: an n8n job renames it, sorts it by course, week and type, and files it in Google Drive. Personal documents and duplicates are held back for me to check. It holds 74 documents across 6 courses. Rules, not a model, on purpose: the same file always lands in the same place, and a wrong guess is visible and fixable. <span class="rc" title="Library catalogue, 29 Oct 2026">catalogue.json</span></p>
         <p>Fixed in October: every Moodle printout carries "moodle@NovaSBE" in its name, and the filer read that as Statistics. Course words now only count when nobody picked a course, and old files re-file themselves when a rule changes: 10 of 74 moved on the first run. <span class="rc" title="Library catalogue, 29 Oct 2026">catalogue.json</span></p>
         <p class="small muted">Made for my study group, so there is no public link. It carries course material, so search engines are kept out. Everyone in the group should only use material they're allowed to share, and check the course rules before using AI for graded work. Designed and run by me, built with Claude.</p>
         <div class="stack">Vanilla JS · n8n · Google Drive API · Caddy · Playwright · Hetzner</div>
@@ -34,12 +34,6 @@
         <p>Built with Alex Bonzano. I'll call myself founder once the first invoices clear.</p>
         <p><a href="https://balderdash.it/?ref=eddy" target="_blank" rel="noopener">balderdash.it ↗</a> <span class="rc live">Live</span></p>
         <div class="stack">Python · Flask · Supabase · n8n · FFmpeg · Hetzner</div>
-      </article>
-      <article class="card">
-        <div class="top"><h3>The Ledger</h3><span class="pill live">LIVE</span></div>
-        <p>My habit tracker, turned into a dataset. A sheet in, a nightly n8n job at 23:55, a JSON out, a static dashboard on top. Untracked days are flagged and excluded, never zero-filled.</p>
-        <p><a href="#ledger">Public slice below ↓</a></p>
-        <div class="stack">Google Sheets · Apps Script · n8n · Caddy</div>
       </article>
       <article class="card">
         <div class="top"><h3>Job Radar</h3><span class="pill run">RUNNING</span></div>
@@ -63,33 +57,6 @@
         <p>A Python pipeline that pairs transfers, categorises spending with a 16-rule regex engine and outputs a pivot-ready workbook. Version 1.2 fixed a greedy-pairing bug that was deleting real transfers.</p>
         <div class="stack">Python · pandas · Colab</div>
       </article>
-    </div>
-  </div>
-</section>
-
-<section class="block" id="ledger">
-  <div class="wrap">
-    <p class="kicker"><span class="tick">LDGR</span> Personal dataset</p>
-    <h2>Today vs yesterday, in numbers</h2>
-    <div class="prose">
-      <p>Every night a workflow closes my day: habits in, one normalized score from 0 to 100 out. This is the public slice. Health metrics stay private; everything else is here, bad weeks included.</p>
-      <p class="small muted">On 22 September I started tracking more: wake-up, bedtime, deep work, English share, erg times. They feed my private score. The public line keeps the same core habits it has scored since March, so September compares like for like with Milan.</p>
-    </div>
-    <div class="ledger-grid">
-      <figure class="fig">
-        <div id="chartLedger"></div>
-        <div class="today" id="ledgerToday"></div>
-        <figcaption>Daily score (thin) and 7-day average (cyan). The shaded gap is holidays and the move to Lisbon: not tracked, excluded from every average.</figcaption>
-      </figure>
-      <div class="fig">
-        <div class="tbl">
-          <table class="cmp num">
-            <thead><tr><th>Block</th><th class="r">Milan</th><th class="r">Lisbon</th><th class="r">Δ</th></tr></thead>
-            <tbody id="ledgerCmp"></tbody>
-          </table>
-        </div>
-        <p class="small muted" style="margin:12px 0 0">Lisbon is ahead on the score, even under a stricter rule: from September only a full, focused university day counts as focus. Training is the real gap, and it is on me.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -184,7 +151,7 @@
       <form id="fixForm" novalidate>
         <label for="fix-section">Section</label>
         <select id="fix-section" name="section">
-          <option>Kolme</option><option>AB Vision case study</option><option>SANGI</option><option>Lab projects</option><option>The Ledger</option><option>Education</option><option>Beyond the CV</option><option>Something else</option>
+          <option>Kolme</option><option>AB Vision case study</option><option>SANGI</option><option>Lab projects</option><option>FRANK hackathon</option><option>Education</option><option>Beyond the CV</option><option>Something else</option>
         </select>
         <label for="fix-text">What you'd challenge, and why</label>
         <textarea id="fix-text" name="text" required placeholder="The linear program ignores cost to serve, so..."></textarea>
@@ -210,7 +177,7 @@
 <footer class="site">
   <div class="wrap">
     <span>Built and hosted by me on RossettiLab. No cookies. <a href="https://github.com/edoross03-gif/personal-site" target="_blank" rel="noopener">Source on GitHub ↗</a></span>
-    <span>v1.3.6 · 7 Dec 2026</span>
+    <span>v1.4.1 · 16 Dec 2026</span>
   </div>
 </footer>
 

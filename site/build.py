@@ -2,8 +2,9 @@
 """Assemble the personal site.  Run: python build.py   (needs Pillow)
 out/eddy-site.html  -> preview (no document skeleton)
 dist/               -> what deploy.sh copies to the live folder
-Everything is built from parts/, assets/, static/ and ledger.json in this folder.
-Live ledger.json / corrections.json are written by n8n and are never produced here.
+Everything is built from parts/, assets/ and static/ in this folder.
+SITE_UPDATED="16 Dec 2026" overrides the UPDATED date in the status bar (default: build day).
+The live corrections.json is written by n8n and is never produced here.
 SITEMAP_LASTMOD=YYYY-MM-DD overrides the sitemap date (deploy.sh keeps the live one when index.html is unchanged).
 """
 import base64, io, json, os, re
@@ -23,10 +24,11 @@ subs = {f"{{{{logo-{k}}}}}": data_uri(P("assets", f"logo-{k}.png"), "image/png")
 subs["{{img-campus}}"] = campus
 for k in ["edu-nova","edu-cattolica","edu-stpaul","club-canottieri","club-nsa","headshot"]:
     subs["{{img-"+k+"}}"] = data_uri(P("assets", k + ".jpg"), "image/jpeg")
-for k in ["nova-hub", "strategy-lab"]:
+for k in ["nova-hub", "strategy-lab", "daaa-claims", "daaa-flow"]:
     subs["{{shot-"+k+"}}"] = data_uri(P("assets", "shot-" + k + ".webp"), "image/webp")
-ledger = open(P("ledger.json")).read()
-subs["{{LEDGER}}"] = ledger
+import datetime
+_upd = os.environ.get("SITE_UPDATED") or datetime.date.today().strftime("%d %b %Y").lstrip("0")
+subs["{{UPDATED}}"] = _upd
 
 parts = sorted(f for f in os.listdir(P("parts")) if f.endswith(".html"))
 src_html = "".join(open(P("parts", f)).read() for f in parts)
@@ -43,8 +45,8 @@ open(P("out", "eddy-site.html"), "w").write(head + body)
 
 # ---- VPS version
 SITE_URL = os.environ.get("SITE_URL", "https://edoardorossetti.eu")
-TITLE = "Edoardo Rossetti – Finance, Analytics, Automation | Nova SBE"
-desc = ("I'm Edoardo Rossetti: finance, analytics and automation. Master in Management student "
+TITLE = "Edoardo Rossetti – Finance, Analytics, Applied AI | Nova SBE"
+desc = ("I'm Edoardo Rossetti: finance, analytics and applied AI. Master in Management student "
         "at Nova SBE in Lisbon; before that I built finance systems in Milan.")
 OG_ALT = "Edoardo Rossetti – Finance × Analytics. Master in Management, Nova SBE, Lisbon"
 HEADSHOT_URL = "/edoardo-rossetti.jpg"
@@ -62,7 +64,7 @@ person = {
         {"@type": "CollegeOrUniversity", "name": "Nova School of Business and Economics", "alternateName": "Nova SBE", "url": "https://www.novasbe.unl.pt/"},
         {"@type": "CollegeOrUniversity", "name": "Università Cattolica del Sacro Cuore", "alternateName": "Università Cattolica", "url": "https://www.unicatt.it/"},
     ],
-    "knowsAbout": ["Corporate finance", "Financial analysis", "Business intelligence", "Finance automation"],
+    "knowsAbout": ["Corporate finance", "Financial analysis", "Business intelligence", "Finance automation", "Applied AI"],
     "sameAs": ["https://www.linkedin.com/in/edoardo-rossetti-96586229a", "https://x.com/EddyR0ss",
                "https://github.com/edoross03-gif"],
 }
