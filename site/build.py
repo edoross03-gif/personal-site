@@ -20,7 +20,7 @@ def data_uri(path, mime):
 campus = data_uri(P("assets", "campus.jpg"), "image/jpeg")
 
 subs = {f"{{{{logo-{k}}}}}": data_uri(P("assets", f"logo-{k}.png"), "image/png")
-        for k in ["balderdash", "sangi", "abvision", "kolme", "nova", "frank"]}
+        for k in ["balderdash", "balderdash-color", "sangi", "abvision", "kolme", "nova", "novahub", "frank"]}
 subs["{{img-campus}}"] = campus
 for k in ["edu-nova","edu-cattolica","edu-stpaul","club-canottieri","club-nsa","headshot"]:
     subs["{{img-"+k+"}}"] = data_uri(P("assets", k + ".jpg"), "image/jpeg")
