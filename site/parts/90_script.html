@@ -276,7 +276,7 @@ fromHash();
 })();
 
 drawHero(true); drawUnit(); drawCap(); drawLP(); drawReading(); setupForm(); loadLog();
-/* ---------- certificate popups (IELTS, GMAT): link click, /#name, or /name (redirects to /#name) ----------
+/* ---------- certificate popups (IELTS, GMAT, Nova Network): link click, /#name, or /name (redirects to /#name) ----------
    Each one is a link id="name" plus a <dialog id="nameDlg">; images inside load on first open (data-src). */
 (function(){
   var wired=[];
@@ -296,7 +296,7 @@ drawHero(true); drawUnit(); drawCap(); drawLP(); drawReading(); setupForm(); loa
     });
     wired.push({hash:hash, open:open});
   }
-  ["ielts","gmat"].forEach(wire);
+  ["ielts","gmat","novanetwork"].forEach(wire);
   function check(){ wired.forEach(function(w){ if (location.hash===w.hash) w.open(); }); }
   window.addEventListener("hashchange", check);
   check();
