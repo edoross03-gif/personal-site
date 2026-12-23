@@ -24,7 +24,9 @@ subs = {f"{{{{logo-{k}}}}}": data_uri(P("assets", f"logo-{k}.png"), "image/png")
 subs["{{img-campus}}"] = campus
 for k in ["edu-nova","edu-cattolica","edu-stpaul","club-canottieri","club-nsa","headshot"]:
     subs["{{img-"+k+"}}"] = data_uri(P("assets", k + ".jpg"), "image/jpeg")
-for k in ["nova-hub", "strategy-lab", "daaa-claims", "daaa-flow"]:
+for k in ["revolut", "crypto-com", "bitpanda", "young-platform"]:
+    subs["{{plat-"+k+"}}"] = data_uri(P("assets", "plat-" + k + ".webp"), "image/webp")
+for k in ["nova-hub", "strategy-lab", "daaa-claims", "daaa-flow", "tracker", "balderdash"]:
     subs["{{shot-"+k+"}}"] = data_uri(P("assets", "shot-" + k + ".webp"), "image/webp")
 import datetime
 _upd = os.environ.get("SITE_UPDATED") or datetime.date.today().strftime("%d %b %Y").lstrip("0")

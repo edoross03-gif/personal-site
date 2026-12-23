@@ -1,0 +1,28 @@
+<!-- HIDDEN since v1.4.6: four Lab cards. build.py only reads parts/*.html, so nothing here reaches the page.
+To bring one back: paste it into the .lab grid in 30_rest.html. -->
+
+      <article class="card" id="coursebrain">
+        <div class="top"><h3>Course brain</h3><span class="pill build">BUILDING</span></div>
+        <p class="hook">Course labs that write themselves from the Library while the course runs.</p>
+        <img class="shot" src="{{shot-strategy-lab}}" width="900" height="418" loading="lazy" alt="Strategy course lab, first draft: exam countdown, the course pitch and cards for theory, keyword sheet, toolkit and quizzes">
+        <p>One engine renders any course from a single content file: theory chapters, a formula or keyword sheet, an exam toolkit and practice quizzes, each answer linked to the slide it came from.</p>
+        <p>The first lab is Strategy: 10 chapters, 64 practice questions, and a keyword sheet that prints on exactly two A4 pages, the cheat sheet the exam allows. <span class="rc" title="Printed from the browser, 29 Oct 2026">Print test</span></p>
+        <p>Next: a Sunday job that checks whether every slide of the week is in the Library, then drafts additions for me to approve. It never publishes answers to graded work before the deadline.</p>
+        <div class="stack">Python · Claude API · n8n · JSON · Playwright</div>
+      </article>
+      <article class="card">
+        <div class="top"><h3>Job Radar</h3><span class="pill run">RUNNING</span></div>
+        <p>The system I'm using to find my next role. Every two hours it polls the public job boards of 117 companies I chose, through 24 adapters (Greenhouse, Lever, Ashby, Workday and twenty more), keeps the early-career roles, scores each one against my profile with an LLM and pings me on Telegram.</p>
+        <p>Recruiter reading this? Your company may already be on the list. <a href="https://github.com/edoross03-gif/jobradar" target="_blank" rel="noopener">The code is on GitHub ↗</a> <span class="rc live">Live</span></p>
+        <div class="stack">Python · Postgres 16 · Docker · Gemini</div>
+      </article>
+      <article class="card">
+        <div class="top"><h3>Catalyst Core</h3><span class="pill run">RUNNING</span></div>
+        <p>An n8n and Gemini workflow that writes me an executive briefing every morning: markets, crypto, the FT, and my own task list.</p>
+        <div class="stack">n8n · Gemini · VPS</div>
+      </article>
+      <article class="card">
+        <div class="top"><h3>Revolut reconciliation</h3><span class="pill tool">TOOL</span></div>
+        <p>A Python pipeline that pairs transfers, categorises spending with a 16-rule regex engine and outputs a pivot-ready workbook. Version 1.2 fixed a greedy-pairing bug that was deleting real transfers.</p>
+        <div class="stack">Python · pandas · Colab</div>
+      </article>

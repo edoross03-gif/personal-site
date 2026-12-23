@@ -4,11 +4,11 @@
     <p class="kicker"><span class="tick">LAB</span> RossettiLab</p>
     <h2>Things I build on my own server</h2>
     <div class="prose">
-      <p>Everything here runs on one small Hetzner VPS I administer myself: Docker Compose, Caddy, n8n, Postgres, plus a Mission Control page that aggregates traffic across all of it. The status tags are honest. <b>Live</b> means you can use it; <b>Building</b> means it half-works.</p>
+      <p>Most of this runs on one small Hetzner VPS I administer myself: Docker Compose, Caddy, n8n, Postgres, plus a Mission Control page that aggregates traffic across all of it. The status tags are honest. <b>Live</b> means people are using it; <b>Tool</b> means I run it myself, on my PC.</p>
       <p>The Lab is my training ground: I learn tools here on my own time, so the team I work in gets them on day one.</p>
     </div>
     <div class="lab">
-      <article class="card wide" id="novahub">
+      <article class="card" id="novahub">
         <div class="top"><h3>Nova Hub</h3><span class="pill live">LIVE</span></div>
         <p class="hook">A study site for my Nova MiM group: mock exams, theory, formula sheets, and a library that files itself.</p>
         <img class="shot" src="{{shot-nova-hub}}" width="1200" height="750" loading="lazy" alt="Nova Hub home page: a cratered moon in the NOVA wordmark and a countdown to the next exam">
@@ -18,44 +18,36 @@
         <p class="small muted">Made for my study group, so there is no public link. It carries course material, so search engines are kept out. Everyone in the group should only use material they're allowed to share, and check the course rules before using AI for graded work. Designed and run by me, built with Claude.</p>
         <div class="stack">Vanilla JS · n8n · Google Drive API · Caddy · Playwright · Hetzner</div>
       </article>
-      <article class="card" id="coursebrain">
-        <div class="top"><h3>Course brain</h3><span class="pill build">BUILDING</span></div>
-        <p class="hook">Course labs that write themselves from the Library while the course runs.</p>
-        <img class="shot" src="{{shot-strategy-lab}}" width="900" height="418" loading="lazy" alt="Strategy course lab, first draft: exam countdown, the course pitch and cards for theory, keyword sheet, toolkit and quizzes">
-        <p>One engine renders any course from a single content file: theory chapters, a formula or keyword sheet, an exam toolkit and practice quizzes, each answer linked to the slide it came from.</p>
-        <p>The first lab is Strategy: 10 chapters, 64 practice questions, and a keyword sheet that prints on exactly two A4 pages, the cheat sheet the exam allows. <span class="rc" title="Printed from the browser, 29 Oct 2026">Print test</span></p>
-        <p>Next: a Sunday job that checks whether every slide of the week is in the Library, then drafts additions for me to approve. It never publishes answers to graded work before the deadline.</p>
-        <div class="stack">Python · Claude API · n8n · JSON · Playwright</div>
+      <article class="card" id="tracker">
+        <div class="top"><h3>Investment tracker</h3><span class="pill tool">TOOL</span></div>
+        <p class="hook">Four platforms, four export formats, one portfolio.</p>
+        <img class="shot" src="{{shot-tracker}}" width="1200" height="738" loading="lazy" alt="Investment tracker dashboard with an invented portfolio: total value, gains, share of each holding and gain or loss per holding">
+        <p class="small muted">The portfolio in the picture is invented. The prices are real, from 23 December 2026.</p>
+        <p>I drop in my statements and see what I hold, what it cost and what I really made, in euros. It joins exports that overlap without counting anything twice, and looks up current prices for shares, crypto and gold.</p>
+        <div class="plats"><img src="{{plat-revolut}}" width="240" height="120" alt="Revolut"><img src="{{plat-crypto-com}}" width="240" height="120" alt="Crypto.com"><img src="{{plat-bitpanda}}" width="240" height="120" alt="Bitpanda"><img src="{{plat-young-platform}}" width="240" height="120" alt="Young Platform"></div>
+        <p>Found in December: my statements showed more Solana sold than bought. The extra coins were profit from trades in an outside wallet, which no statement explains. The tracker now lists coins that arrive from outside and lets me say what they were, so the profit is counted once and in the right place.</p>
+        <p>It runs on my PC and my statements stay there. Next: Phantom, Bybit EU, Bitget, Backpack and Blockchain.com. Built with Fede. <a href="https://github.com/edoross03-gif/investment-tracker" target="_blank" rel="noopener">The code is on GitHub ↗</a> <span class="rc live">Live</span></p>
+        <div class="stack">TypeScript · React · TanStack Start · Python</div>
       </article>
       <article class="card wide" id="balderdash">
-        <div class="top"><img class="logo" src="{{logo-balderdash}}" alt="Balderdash logo"><span class="pill live">LIVE</span></div>
-        <h3>Balderdash</h3>
-        <p>Lyric videos for a whole roster, made in production instead of in editing. Upload a track; the engine transcribes it, syncs the lyrics word by word and renders vertical 9:16 videos with mood-matched visuals, ready for TikTok, Reels and Shorts. Built for labels, managers and distributors.</p>
-        <p>Built with Alex Bonzano. I'll call myself founder once the first invoices clear.</p>
-        <p><a href="https://balderdash.it/?ref=eddy" target="_blank" rel="noopener">balderdash.it ↗</a> <span class="rc live">Live</span></p>
+        <div class="top"><div class="ttl"><img class="mark" src="{{logo-balderdash-color}}" alt="Balderdash logo"><h3>Balderdash</h3></div><span class="pill live">LIVE</span></div>
+        <p class="hook">Lyric videos for a whole roster, made in production instead of in editing.</p>
+        <div class="duo">
+          <div class="col">
+            <p>Artists need a steady stream of vertical videos, and editing each one by hand doesn't scale. With Balderdash they upload the track. The engine transcribes it, syncs the lyrics word by word and cuts it over clips that match the mood, ready for TikTok, Reels and Shorts.</p>
+            <div class="res two">
+              <div><b>1,025</b><span>renders since June, 911 delivered as finished videos <span class="rc" title="Render jobs in the app's database, 23 Dec 2026. The other 114 failed, hit the daily limit or were tests.">Database</span></span></div>
+              <div><b>8</b><span>accounts: seven artists and their agency <span class="rc" title="Accounts with at least one finished video, 23 Dec 2026. Test accounts not counted.">Database</span></span></div>
+              <div><b>~1 min</b><span>to make a typical 15-second video <span class="rc" title="Median of 126 timed renders, 11 Nov – 23 Dec 2026: 66 seconds.">Render log</span></span></div>
+              <div><b>92% → 99%</b><span>renders completed, before and after the October rewrite <span class="rc" title="639 of 698 before 11 Oct 2026, 272 of 275 since. Manual tests and renders stopped by the daily limit not counted.">Database</span></span></div>
+            </div>
+            <p>The first artist started in June and has made 621 videos since. Others joined from July.</p>
+            <p>Fixed in October: renders kept failing because a stock clip was shorter than the part of the song it had to cover. I rewrote the engine to pick clips by length, and to add subtitles, emoji and watermark in one pass instead of three. In my test that cut render time by 62%.</p>
+            <p>Built with Alex Bonzano. I'll call myself founder once the first invoices clear. <a href="https://balderdash.it/?ref=eddy" target="_blank" rel="noopener">balderdash.it ↗</a> <span class="rc live">Live</span></p>
+          </div>
+          <img class="shot" src="{{shot-balderdash}}" width="1200" height="750" loading="lazy" alt="The balderdash.it home page: lyric videos for the whole roster, with a video preview and the production queue">
+        </div>
         <div class="stack">Python · Flask · Supabase · n8n · FFmpeg · Hetzner</div>
-      </article>
-      <article class="card">
-        <div class="top"><h3>Job Radar</h3><span class="pill run">RUNNING</span></div>
-        <p>The system I'm using to find my next role. Every two hours it polls the public job boards of 117 companies I chose, through 24 adapters (Greenhouse, Lever, Ashby, Workday and twenty more), keeps the early-career roles, scores each one against my profile with an LLM and pings me on Telegram.</p>
-        <p>Recruiter reading this? Your company may already be on the list. <a href="https://github.com/edoross03-gif/jobradar" target="_blank" rel="noopener">The code is on GitHub ↗</a> <span class="rc live">Live</span></p>
-        <div class="stack">Python · Postgres 16 · Docker · Gemini</div>
-      </article>
-      <article class="card">
-        <div class="top"><h3>Portfolio P&amp;L engine</h3><span class="pill build">BUILDING</span></div>
-        <p>Rebuilding my investment tracker with Fede, from a Python script into a React + Supabase app: Revolut and Crypto.com parsers, live prices through an edge function, realized vs unrealized P&amp;L.</p>
-        <p>Fixed in November: my BTC average cost came out at more than double the real figure. I had blamed staking rewards. The cause was simpler: an exchange is one row with two legs, and the parser dropped the coin received. <a href="https://github.com/edoross03-gif/investment-tracker" target="_blank" rel="noopener">Work in progress on GitHub ↗</a> <span class="rc live">Live</span></p>
-        <div class="stack">Python · React (Lovable) · Supabase · Edge Functions</div>
-      </article>
-      <article class="card">
-        <div class="top"><h3>Catalyst Core</h3><span class="pill run">RUNNING</span></div>
-        <p>An n8n and Gemini workflow that writes me an executive briefing every morning: markets, crypto, the FT, and my own task list.</p>
-        <div class="stack">n8n · Gemini · VPS</div>
-      </article>
-      <article class="card">
-        <div class="top"><h3>Revolut reconciliation</h3><span class="pill tool">TOOL</span></div>
-        <p>A Python pipeline that pairs transfers, categorises spending with a 16-rule regex engine and outputs a pivot-ready workbook. Version 1.2 fixed a greedy-pairing bug that was deleting real transfers.</p>
-        <div class="stack">Python · pandas · Colab</div>
       </article>
     </div>
   </div>
@@ -117,7 +109,7 @@
     </nav>
     <div class="fine">
       <span>Built and hosted by me on RossettiLab. No cookies. <a href="https://github.com/edoross03-gif/personal-site" target="_blank" rel="noopener">Source on GitHub ↗</a></span>
-      <span>v1.4.5 · 23 Dec 2026</span>
+      <span>v1.4.6 · 23 Dec 2026</span>
     </div>
   </div>
 </footer>

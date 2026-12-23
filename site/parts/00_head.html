@@ -209,9 +209,17 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .lessons p{margin:0;font-size:14.5px;color:#cbd8ea}
 
 /* lab */
-.lab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:30px}
 .card{display:flex;flex-direction:column;gap:10px;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);min-width:0}
 .card.wide{grid-column:span 2}
+.card .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:start}
+.card .col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .duo .shot{margin-top:5px}
+.card .ttl{display:flex;align-items:center;gap:12px;min-width:0}
+.card img.mark{height:44px;width:auto;flex:none;margin:0 -10px 0 -11px}
+.res.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card .plats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:460px}
+.card .plats img{display:block;width:100%;height:auto}
 .card .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .card p{margin:0;font-size:14.5px;color:#cbd8ea}
 .card .stack{margin-top:auto;padding-top:8px;font:400 12px/1.5 var(--f-mono);color:var(--fg-3)}
@@ -235,7 +243,7 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .edu .item{padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
 .edu .item p{margin:8px 0 0;color:#cbd8ea;font-size:14.5px}
 .edu figure{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);position:relative;min-width:0}
-.edu figure img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.02)}
+.edu figure img{width:100%;height:100%;object-fit:cover;object-position:100% 50%;filter:saturate(.85) contrast(1.02)}
 .edu figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:10px 12px;font:400 11.5px/1.4 var(--f-mono);color:var(--fg);background:linear-gradient(transparent,rgba(5,13,28,.9))}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{padding:6px 10px;border:1px solid var(--line-2);border-radius:999px;font-size:13px;color:#cbd8ea}
@@ -290,7 +298,8 @@ footer.site .fine{display:flex;flex-wrap:wrap;gap:6px 30px;justify-content:cente
 
 /* ---------- responsive ---------- */
 @media (max-width:980px){
-  .lab{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card .duo{grid-template-columns:minmax(0,1fr)}
+  .card .duo .shot{order:-1}
   .sysitem{grid-template-columns:minmax(0,1fr)}
   .ledger-grid,.edu,.correct{grid-template-columns:minmax(0,1fr)}
   .edu figure{max-height:340px}
