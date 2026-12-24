@@ -13,7 +13,7 @@ claims.
 - **Challenge me.** The form at the bottom posts to `/api/fix`, an n8n webhook. Challenges that hold up are logged
   on the page.
 - **Hosting.** Static files served by Caddy on a small VPS I administer. Deploys are checked, backed up and reversible.
-- No cookies. Analytics are self-hosted (Umami).
+- No cookies. Analytics are self-hosted (Umami). Clicks on the CVs and contact links are counted; `/?notrack=1` switches counting off for a browser.
 
 ## Editing from my PC
 

@@ -302,6 +302,31 @@ drawHero(true); drawUnit(); drawCap(); drawLP(); drawReading(); setupForm(); loa
   check();
 })();
 
+/* ---------- analytics (Umami, no cookies): clicks worth counting ----------
+   Not data-umami-event: on same-tab links the tracker cancels the click and navigates itself, which would open the
+   CV instead of downloading it. visit-alerts reads these names: keep the "cv-" prefix. */
+document.addEventListener("click", function(e){
+  var a=e.target.closest && e.target.closest("a[href]"); if(!a || !window.umami) return;
+  var h=a.getAttribute("href"), n="", m;
+  if ((m=/(?:^|\/)cv\/Edoardo_Rossetti_CV_(.+)\.pdf$/.exec(h))) n="cv-"+m[1].toLowerCase().replace(/_/g,"-");
+  else if (h.indexOf("mailto:")===0) n="contact-email";
+  else if (/^https:\/\/www\.linkedin\.com\//.test(h)) n="contact-linkedin";
+  else if ((m=/^https:\/\/github\.com\/edoross03-gif(?:\/([\w-]+))?/.exec(h))) n="github"+(m[1]?"-"+m[1]:"");
+  if (n) window.umami.track(n.slice(0,50));
+});
+/* My own devices: open /?notrack=1 once per browser and Umami skips it from then on. /?notrack=0 undoes it. */
+(function(){
+  var m=/[?&]notrack=([01])(?:&|$)/.exec(location.search); if(!m) return;
+  var text;
+  try {
+    if (m[1]==="1") localStorage.setItem("umami.disabled","1"); else localStorage.removeItem("umami.disabled");
+    text = m[1]==="1" ? "This browser is no longer counted." : "This browser is counted again.";
+  } catch(err){ text="This browser blocks storage, so the setting was not saved."; }
+  var b=document.createElement("div"); b.setAttribute("role","status"); b.textContent=text;
+  b.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99;padding:12px 18px;border-radius:6px;background:#0b1a30;color:#fff;border:1px solid #38bdf8";
+  document.body.appendChild(b);
+})();
+
 var rt; window.addEventListener("resize", function(){ clearTimeout(rt); rt=setTimeout(function(){drawHero(false); drawUnit(); drawCap(); drawLP();},150); });
 })();
 </script>
